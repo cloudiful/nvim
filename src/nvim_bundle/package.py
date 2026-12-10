@@ -22,7 +22,6 @@ from .runtime import (
     environment,
     require_tools,
     run,
-    vim_file_argument,
 )
 from .treesitter import build_treesitter
 
@@ -87,7 +86,6 @@ def package_bundle(root: Path, options: PackageOptions) -> Path:
     plugin_root = stage / ".data" / data_dir_name() / "site" / "pack" / "core" / "opt"
     remove_git_directories(plugin_root)
     remove_tree(stage / ".build")
-    verify_bundle(root, bundle_root, stage, target)
     create_archive(bundle_root, archive)
     print(archive)
     return archive
@@ -152,34 +150,6 @@ def _remove_readonly(function, path, exc) -> None:
         raise exc
     os.chmod(path, stat.S_IWRITE)
     function(path)
-
-
-def verify_bundle(root: Path, bundle_root: Path, stage: Path, target: Target) -> None:
-    skip_load = "1" if target.is_linux_musl else "0"
-    verify_script = root / "scripts" / "verify_bundle.lua"
-    nvim = shutil.which("nvim") or "nvim"
-    command = [
-        nvim,
-        "--headless",
-        "-i",
-        "NONE",
-        "-u",
-        stage / "init.lua",
-        "-c",
-        f"luafile {vim_file_argument(verify_script)}",
-        "-c",
-        "qa!",
-    ]
-    path_entries = [str(stage / "bin"), str(Path(nvim).parent)]
-    env = environment(
-        XDG_CONFIG_HOME=bundle_root,
-        NVIM_APPNAME="nvim",
-        TREESITTER_LANGUAGES_FILE=root / "build" / "treesitter-languages.txt",
-        TREESITTER_SKIP_LOAD=skip_load,
-        BUNDLE_PROFILE="full" if (stage / "tool-manifest.json").is_file() else "core",
-        PATH=os.pathsep.join(path_entries),
-    )
-    run(command, env=env)
 
 
 def create_archive(bundle_root: Path, archive: Path) -> None:

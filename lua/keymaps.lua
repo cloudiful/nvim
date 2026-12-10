@@ -19,9 +19,7 @@ local function get_project_root()
     local buffer_path = vim.fn.expand('%:p')
     local cwd
 
-    if vim.bo.filetype == 'netrw' and vim.b.netrw_curdir then
-        cwd = vim.b.netrw_curdir
-    elseif vim.fn.isdirectory(buffer_path) == 1 then
+    if vim.fn.isdirectory(buffer_path) == 1 then
         cwd = buffer_path
     elseif buffer_path ~= "" then
         cwd = vim.fn.expand('%:p:h')
@@ -79,14 +77,7 @@ local function close_buffer()
     vim.api.nvim_buf_delete(current_buf, {})
 end
 
-map('n', '<leader>e', function()
-    require("pack").ensure("neo_tree")
-    if vim.bo.filetype == "neo-tree" then
-        vim.cmd("Neotree close")
-    else
-        vim.cmd("Neotree reveal")
-    end
-end, 'Explorer')
+map('n', '<leader>e', '<Plug>(nvim-dir-up)', 'Explorer')
 
 map({ 'n', 'v' }, '<leader>ff', function()
     ensure_fzf().files({ cwd = get_project_root() })
@@ -151,19 +142,3 @@ end, 'Undo')
 map({ 'n', 'i', 'v' }, '<' .. clipboard_key .. '-S-z>', function()
     vim.cmd('redo')
 end, 'Redo')
-
-map('n', '[d', function()
-    vim.diagnostic.goto_prev()
-end, 'Previous diagnostic')
-
-map('n', ']d', function()
-    vim.diagnostic.goto_next()
-end, 'Next diagnostic')
-
-map('n', '[b', function()
-    vim.cmd('bprevious')
-end, 'Previous buffer')
-
-map('n', ']b', function()
-    vim.cmd('bnext')
-end, 'Next buffer')

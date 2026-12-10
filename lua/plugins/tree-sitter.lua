@@ -60,7 +60,7 @@ local function attach_treesitter(args)
   end
 
   if vim.api.nvim_get_current_buf() == buf then
-    vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    vim.wo.foldexpr = vim.treesitter.foldexpr
     vim.wo.foldmethod = "expr"
   end
 end

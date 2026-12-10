@@ -83,10 +83,5 @@ def data_dir_name() -> str:
     return "nvim-data" if os.name == "nt" else "nvim"
 
 
-def vim_file_argument(path: Path) -> str:
-    """Format a path for Neovim's `:luafile` command."""
-    return str(path).replace("\\", "/").replace(" ", r"\ ").replace("|", r"\|")
-
-
 def fail(message: str) -> None:
     print(f"error: {message}", file=sys.stderr)

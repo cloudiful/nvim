@@ -1,7 +1,3 @@
--- Disable netrw: neo-tree handles directories instead.
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
-
 require('keymaps')
 require('auto_restore')
 require('filetype')
@@ -9,6 +5,7 @@ require('pack').setup()
 
 vim.opt.relativenumber = true
 vim.opt.undofile = true
+vim.opt.autoread = true
 
 vim.opt.termguicolors = true
 

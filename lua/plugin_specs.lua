@@ -37,11 +37,6 @@ M.groups = {
   fzf = {
     plugin("ibhagwan/fzf-lua", "fzf-lua"),
   },
-  neo_tree = {
-    plugin("nvim-lua/plenary.nvim", "plenary"),
-    plugin("MunifTanjim/nui.nvim", "nui"),
-    plugin("nvim-neo-tree/neo-tree.nvim", "neo-tree"),
-  },
   diffview = {
     plugin("nvim-lua/plenary.nvim", "plenary"),
     plugin("sindrets/diffview.nvim", "diffview"),
@@ -77,7 +72,6 @@ M.configs = {
     "plugins.lualine",
   },
   conform = "plugins.conform",
-  neo_tree = "plugins.neo-tree",
   noice = "plugins.noice",
   java = "plugins.java",
   which_key = "plugins.which-key",

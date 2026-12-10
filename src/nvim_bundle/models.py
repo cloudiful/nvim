@@ -77,7 +77,7 @@ TARGETS = {
     ),
 }
 
-DEFAULT_NVIM_VERSION = "0.12.6"
+DEFAULT_NVIM_VERSION = "0.13.0"
 DEFAULT_TREE_SITTER_VERSION = "0.26.11"
 DEFAULT_BLINK_VERSION = "v1.10.2"
 DEFAULT_TREE_SITTER_SOURCE = "https://github.com/nvim-treesitter/nvim-treesitter.git"
@@ -94,22 +94,22 @@ class HostAsset:
 NVIM_ASSETS = {
     ("Linux", "x86_64"): HostAsset(
         "nvim-linux-x86_64.tar.gz",
-        "474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87",
+        "c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0",
         "nvim",
     ),
     ("Linux", "aarch64"): HostAsset(
         "nvim-linux-arm64.tar.gz",
-        "8f1f64a0bdb97247034038c3823c6cbad5bdf9ecd5751b85494b71c3ee04c815",
+        "2b7008f7f7dbf794b5d9e9a21422d629b4e46df98954b67eca1e0700c21f98b8",
         "nvim",
     ),
     ("Darwin", "arm64"): HostAsset(
         "nvim-macos-arm64.tar.gz",
-        "1dbd148222b051ba6c307c4d17a318ed083df018a4f6a5a0ce46955ffc9ab87b",
+        "e7370c530d093f0e3091fb49a0251f541bfa2dcadc09f39acc78521e0f011c47",
         "nvim",
     ),
     ("Windows", "x86_64"): HostAsset(
         "nvim-win64.zip",
-        "4e12b7103b601ffc8f25954b4da100f339faa73dccb69a5b135e897fa3d893ed",
+        "9d740f043722c2c400d36d8ca3fd2e56b8b4438c2dc52e4070111a91194537b8",
         "nvim.exe",
     ),
 }

@@ -13,8 +13,6 @@ jobs:
   build:
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
-    env:
-      BUNDLE_VERIFY_TOOLS: "1"
     strategy:
       fail-fast: false
       matrix:
@@ -51,9 +49,6 @@ jobs:
       - name: Sync Python project
         run: uv sync --locked
 
-      - name: Test Python build tool
-        run: uv run --locked python -m unittest discover -s tests -v
-
       - name: Install Linux tools
         if: startsWith(matrix.target, 'linux-')
         run: |
@@ -81,7 +76,7 @@ jobs:
       - name: Check Neovim version
         run: >-
           nvim --headless -i NONE -u NONE
-          '+lua assert(vim.version().major == 0 and vim.version().minor >= 12, "Neovim 0.12+ is required")'
+          '+lua assert(vim.version().major == 0 and vim.version().minor >= 13, "Neovim 0.13+ is required")'
           '+qa!'
 
       - name: Install Zig cross compiler

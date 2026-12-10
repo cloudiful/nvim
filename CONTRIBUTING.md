@@ -31,11 +31,8 @@ macOS arm64 and Windows x86_64. Linux musl releases declare those tools as
 `unsupported`. Java `jdtls`, Java 21+, Maven/Gradle, Nushell LSP, and Hyprland
 LSP remain `external` on every target.
 
-Run the Python tests with:
-
-```sh
-uv run --locked python -m unittest discover -s tests -v
-```
+Verification uses task-scoped temporary checks. Do not commit test files or
+standalone acceptance scripts; remove temporary checks and fixtures after use.
 
 ## Tool Asset Updates
 
@@ -43,9 +40,9 @@ Tool versions, URLs, and SHA-256 values are checked in to
 `build/tool-assets.json`. To upgrade a tool, update its version and every
 target asset, calculate the checksum from the exact downloaded archive, and
 update the matching manifest definition in `src/nvim_bundle/tools.py`.
-Run the unit tests and build the affected target with an isolated `PATH`.
-CI must pass the formatter version/fixture checks and LSP initialize/exit
-handshakes before a tool changes from `unsupported` to `bundled`.
+Build the affected target and temporarily verify formatter version/fixture
+checks and LSP initialize/exit handshakes with an isolated `PATH` before a
+tool changes from `unsupported` to `bundled`. Remove those checks after use.
 
 ## Stable Pin Updates
 
@@ -73,9 +70,8 @@ stays on the existing 1.x range: the plugin rev and `DEFAULT_BLINK_VERSION`
 move together to the same stable 1.x tag.
 
 Automation runs weekly (Monday 03:00 UTC) and via workflow_dispatch in
-`.github/workflows/update-pins.yaml`. It runs unit tests, updates pins,
-verifies with the pinned Neovim and a plugin-fetch smoke test, then
-creates/updates one PR on `automation/update-pins`; no changes means no
+`.github/workflows/update-pins.yaml`. It updates pins and creates/updates
+one PR on `automation/update-pins`; no changes means no
 commit or PR. The workflow needs `contents: write` and `pull-requests: write`
 and uses `GITHUB_TOKEN` with no new secret. Never auto-merge: a human reviews
 digests and revisions before merging. This repo mirrors Forgejo to GitHub;

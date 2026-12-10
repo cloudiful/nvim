@@ -41,10 +41,6 @@
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim.git"
     },
-    "neo-tree": {
-      "rev": "f3f3bf73414e400cf9fc13fda50f00404a8f8ab1",
-      "src": "https://github.com/nvim-neo-tree/neo-tree.nvim.git"
-    },
     "noice": {
       "rev": "cf758e9df66451889aab56613a21b8673f045ec2",
       "src": "https://github.com/folke/noice.nvim.git"

@@ -16,7 +16,9 @@ def _asset(config: dict, name: str, target: Any) -> dict | None:
     entry = config["assets"].get(name)
     if not entry:
         return None
-    selected = entry["targets"].get(target.tool_target)
+    selected = entry["targets"].get(target.name)
+    if selected is None:
+        selected = entry["targets"].get(target.tool_target)
     if selected is None:
         return None
     return {**entry, **selected}
@@ -100,21 +102,25 @@ def _write_wrapper(
             command += f'set "PATH=%BUNDLE%\\{_windows_path(library_path)};%PATH%"\r\n'
         if cwd:
             command += f'cd /d "%BUNDLE%\\{_windows_path(cwd)}"\r\n'
-        command += f'"%BUNDLE%\\{_windows_path(runtime_path)}" --'
+        command += f'"%BUNDLE%\\{_windows_path(runtime_path)}"'
         if entry:
-            command += f' "%BUNDLE%\\{_windows_path(entry)}"'
+            command += f' -- "%BUNDLE%\\{_windows_path(entry)}"'
         command += " %*\r\n"
         path.write_text(command, encoding="utf-8", newline="")
     else:
-        command = "#!/bin/sh\nset -eu\nBUNDLE=$(CDPATH= cd \"$(dirname \"$0\")/..\" && pwd -P)\n"
+        command = (
+            "#!/bin/sh\nset -eu\n"
+            'case $0 in */*) SCRIPT_DIR=${0%/*} ;; *) SCRIPT_DIR=. ;; esac\n'
+            'BUNDLE=$(CDPATH= cd "$SCRIPT_DIR/.." && pwd -P)\n'
+        )
         if library_path:
             command += f'export DYLD_LIBRARY_PATH="$BUNDLE/{library_path}${{DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}}"\n'
             command += f'export LD_LIBRARY_PATH="$BUNDLE/{library_path}${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}"\n'
         if cwd:
             command += f'cd "$BUNDLE/{cwd}"\n'
-        command += f'exec "$BUNDLE/{runtime_path}" --'
+        command += f'exec "$BUNDLE/{runtime_path}"'
         if entry:
-            command += f' "$BUNDLE/{entry}"'
+            command += f' -- "$BUNDLE/{entry}"'
         command += ' "$@"\n'
         path.write_text(command, encoding="utf-8")
         path.chmod(path.stat().st_mode | 0o111)

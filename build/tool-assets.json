@@ -14,6 +14,8 @@
     "rustfmt": {
       "format": "tar.gz",
       "targets": {
+        "linux-x86_64-gnu": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustfmt-1.97.1-x86_64-unknown-linux-gnu.tar.gz", "sha256": "810f7dcfe64bdaf3e10cbe942274f76cdab2ffca813bfafc75e9d86a6809f039"},
+        "linux-aarch64-gnu": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustfmt-1.97.1-aarch64-unknown-linux-gnu.tar.gz", "sha256": "f5838e088e810190df5abd5bf5e5d733acfb331be99e60c51d11898fc9d973f7"},
         "linux-x86_64-musl": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustfmt-1.97.1-x86_64-unknown-linux-musl.tar.gz", "sha256": "329a341b3e61046ec18df9067c97777eb1c0930bf574c1e66f67d929f073f5f8"},
         "linux-aarch64-musl": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustfmt-1.97.1-aarch64-unknown-linux-musl.tar.gz", "sha256": "e5c27f9be28202edc0bcb67271c08a8a41a044cb6dc2a379420af102bd90d2b6"},
         "macos-arm64": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustfmt-1.97.1-aarch64-apple-darwin.tar.gz", "sha256": "4b8e06290d5db36f514c5429ba4397b6f7d17f165b94fa8bbce2b200c690199b"},
@@ -23,6 +25,8 @@
     "rustc-runtime": {
       "format": "tar.gz",
       "targets": {
+        "linux-x86_64-gnu": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-unknown-linux-gnu.tar.gz", "sha256": "1c441e430c1cca49dff54a8d59c41038bf6f79f7b8756596cb2f36511a015eba"},
+        "linux-aarch64-gnu": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-aarch64-unknown-linux-gnu.tar.gz", "sha256": "8d9f3095a3108e38232f123645e2a0368bca67c975f8b91088004f8ffd9a6d39"},
         "linux-x86_64-musl": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-unknown-linux-musl.tar.gz", "sha256": "33a15df85ab0faf63b4c75b1113e47b41fd745a73bdc898c41034e9a9257b154"},
         "linux-aarch64-musl": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-aarch64-unknown-linux-musl.tar.gz", "sha256": "4b83268b416bb524129b85e46cceb92e89ca4e9c44ff6c833afef1df7b72b95e"},
         "macos-arm64": {"url": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-aarch64-apple-darwin.tar.gz", "sha256": "b7999e81c1ff2e900e6ba0ecc2ee740654963fd6a26cd7a69b81fd9bdd68a86e"},
@@ -57,6 +61,7 @@
     "rust-analyzer": {
       "format": "gz",
       "targets": {
+        "linux-x86_64-gnu": {"url": "https://github.com/rust-lang/rust-analyzer/releases/download/2026-07-27/rust-analyzer-x86_64-unknown-linux-gnu.gz", "sha256": "ac4f42ddbbd040d75d847e991894776485783e28beb744b9719a660a99abe115"},
         "linux-x86_64-musl": {"url": "https://github.com/rust-lang/rust-analyzer/releases/download/2026-07-27/rust-analyzer-x86_64-unknown-linux-musl.gz", "sha256": "4793930e0fe32f18ed7e8e689df3ebb03b632f76c16625c44754fb42ce39fc72"},
         "macos-arm64": {"url": "https://github.com/rust-lang/rust-analyzer/releases/download/2026-07-27/rust-analyzer-aarch64-apple-darwin.gz", "sha256": "102215ae7e7a41c0dda8f24e910a01e757f58091204863e5e3e6696b743f7e97"},
         "windows-x86_64": {"url": "https://github.com/rust-lang/rust-analyzer/releases/download/2026-07-27/rust-analyzer-x86_64-pc-windows-msvc.zip", "sha256": "7abdf50734026de963b3b25eba7714be8acf43a15ffb7f4f9d8b041e796ce2c9", "format": "zip"}

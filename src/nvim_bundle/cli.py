@@ -47,7 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     tree_sitter.add_argument("--version", default=DEFAULT_TREE_SITTER_VERSION)
 
-    package = subparsers.add_parser("package", help="Build and verify a target bundle.")
+    package = subparsers.add_parser("package", help="Build a target bundle.")
     package.add_argument("--target", choices=tuple(TARGETS), required=True)
     package.add_argument("--profile", choices=PROFILES, default="core")
     package.add_argument("--output-dir", default=".build/output")

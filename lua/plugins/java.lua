@@ -19,7 +19,7 @@ end
 
 local function java_keymaps(jdtls, buf)
     local function map(mode, lhs, rhs, desc)
-        vim.keymap.set(mode, lhs, rhs, { buffer = buf, silent = true, desc = desc })
+        vim.keymap.set(mode, lhs, rhs, { buf = buf, silent = true, desc = desc })
     end
 
     map("n", "<leader>jo", jdtls.organize_imports, "Organize imports")

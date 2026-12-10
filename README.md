@@ -1,7 +1,13 @@
 # Portable Neovim Config
 
-This is a Neovim 0.12 configuration packaged with its plugins, Tree-sitter
+This is a Neovim 0.13 configuration packaged with its plugins, Tree-sitter
 parsers, queries, and blink.cmp native fuzzy matcher.
+
+Use `<leader>e` to open the current file's directory with the built-in directory
+browser. In the listing, `<CR>` opens an entry, `-` opens the parent directory,
+`a` / `o` open vertical / horizontal splits, and `R` reloads the listing.
+`<C-^>` returns to the previous file. Directory listings are read-only; file
+creation, renaming, and deletion use external tools rather than Neo-tree.
 
 Release archives are offline bundles for Linux glibc x86_64/aarch64, macOS
 arm64, and Windows x86_64. Extract an archive as the `nvim` directory under
