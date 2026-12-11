@@ -7,8 +7,6 @@ from .install import install_nvim, install_tree_sitter
 from .models import (
     DEFAULT_BLINK_VERSION,
     DEFAULT_TREE_SITTER_SOURCE,
-    DEFAULT_NVIM_VERSION,
-    DEFAULT_TREE_SITTER_VERSION,
     PROFILES,
     TARGETS,
 )
@@ -40,12 +38,12 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     nvim = subparsers.add_parser("install-nvim", help="Install the host Neovim binary.")
-    nvim.add_argument("--version", default=DEFAULT_NVIM_VERSION)
+    nvim.add_argument("--version", help="Release version (default: latest stable).")
 
     tree_sitter = subparsers.add_parser(
         "install-tree-sitter", help="Install the host Tree-sitter CLI."
     )
-    tree_sitter.add_argument("--version", default=DEFAULT_TREE_SITTER_VERSION)
+    tree_sitter.add_argument("--version", help="Release version (default: latest stable).")
 
     package = subparsers.add_parser("package", help="Build a target bundle.")
     package.add_argument("--target", choices=tuple(TARGETS), required=True)
@@ -58,7 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     package.add_argument("--treesitter-max-jobs", type=int)
 
     update_parser = subparsers.add_parser(
-        "update-pins", help="Update pinned Neovim and plugin revisions."
+        "update-pins", help="Update pinned plugin revisions and the Blink native version."
     )
     update_parser.add_argument(
         "--check",
@@ -100,11 +98,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(report)
                 return CHECK_CLEAN if in_sync else CHECK_DRIFT
             summary = update_pins(root)
-            if not summary.nvim_changed and not summary.plugin_changes:
-                print(f"pins are in sync (Neovim {summary.nvim_version})")
+            if not summary.blink_changed and not summary.plugin_changes:
+                print("pins are in sync")
             else:
-                if summary.nvim_changed:
-                    print(f"Neovim -> {summary.nvim_version}")
+                if summary.blink_changed:
+                    print(f"Blink native -> {summary.blink_version}")
                 for name, (_, new_rev) in sorted(summary.plugin_changes.items()):
                     print(f"{name} -> {new_rev}")
                 if summary.fallbacks:

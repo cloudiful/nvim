@@ -9,13 +9,15 @@ Install the host tools and build either profile with:
 ```sh
 uv sync --locked
 uv run nvim-bundle install-nvim
-uv run nvim-bundle install-tree-sitter --version 0.26.11
+uv run nvim-bundle install-tree-sitter
 uv run nvim-bundle package --target macos-arm64 --profile core
 uv run nvim-bundle package --target macos-arm64 --profile full
 ```
 
-The pinned Neovim default in `src/nvim_bundle/models.py` is authoritative;
-do not pass `--version` to `install-nvim` unless testing another version.
+Neovim and Tree-sitter CLI installers resolve the latest stable GitHub release
+by default and verify its official SHA-256 digest. Use `--version` only to
+reproduce a specific stable release. CI uses the latest supported runner images
+and Zig release; Python remains within the project's supported range.
 
 Supported targets are `linux-x86_64-musl`, `linux-aarch64-musl`,
 `macos-arm64`, and `windows-x86_64`. `core` remains the default profile and
@@ -46,9 +48,10 @@ tool changes from `unsupported` to `bundled`. Remove those checks after use.
 
 ## Stable Pin Updates
 
-Pinned builds use `DEFAULT_NVIM_VERSION` plus four `NVIM_ASSETS` checksums in
-`src/nvim_bundle/models.py` and exact commits in `nvim-pack-lock.json`.
-Refresh them with:
+Plugins use exact commits in `nvim-pack-lock.json`, with the Blink native
+release kept in sync through `DEFAULT_BLINK_VERSION` in
+`src/nvim_bundle/models.py`. Build-host Neovim and Tree-sitter CLI are not pinned.
+Refresh plugin pins with:
 
 ```sh
 uv run --locked nvim-bundle update-pins
@@ -57,12 +60,10 @@ uv run --locked nvim-bundle update-pins --check
 
 `--check` reports drift without writing (exit 0 in sync, exit 2 drift
 available, exit 1 on failure). Repeated updates with unchanged upstream refs
-produce no diff. Failures (network/rate limits, missing or malformed sha256,
-unrecognized source, unrecognized range, invalid SHA) fail closed before any
-pin write.
+produce no diff. Failures (network errors, unrecognized source,
+unrecognized range, invalid SHA) fail closed before any pin write.
 
-Policy: Neovim selects the newest non-prerelease release with official
-`assets[].digest` values; plugins select the highest stable SemVer tag by
+Policy: plugins select the highest stable SemVer tag by
 numeric ordering with prereleases rejected and annotated tags resolved to
 their peeled commit. Plugins without stable tags track the default-branch
 commit as an explicit development fallback, not a stable guarantee. Blink

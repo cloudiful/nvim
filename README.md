@@ -40,12 +40,14 @@ both Linux variants.
 Java support still requires `jdtls`, Java 21 or newer, and Maven or Gradle
 project tooling. The full bundle does not include those project dependencies.
 
-## Pinned Builds and Updates
+## Build Tools and Plugin Pins
 
-Releases build from pinned dependencies, not live queries:
-`DEFAULT_NVIM_VERSION` and four verified checksums in
-`src/nvim_bundle/models.py` plus exact plugin commits in
-`nvim-pack-lock.json`. Plugins with stable SemVer tags pin the highest tag;
+Build-host Neovim and Tree-sitter CLI default to the latest stable releases,
+resolved at install time and verified against official release SHA-256 digests.
+CI uses the latest supported runner images and stable Zig release; Python stays
+within the project's supported range. Plugin commits remain pinned in
+`nvim-pack-lock.json`, and full-profile tools remain pinned in
+`build/tool-assets.json`. Plugins with stable SemVer tags pin the highest tag;
 plugins without stable tags pin the default-branch commit as a development
 fallback, not a stable guarantee. Blink tracks the existing 1.x range with
 the plugin rev and native version updated together.

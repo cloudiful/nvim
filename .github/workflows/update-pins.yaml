@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   update-pins:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     defaults:
       run:
         shell: bash
@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
@@ -55,7 +55,7 @@ jobs:
             exit 0
           fi
           git diff --cached --check
-          git commit -m "chore(pins): update stable Neovim and plugin pins"
+          git commit -m "chore(pins): update stable plugin pins"
           # Observe the existing automation branch before pushing: ls-remote
           # exits non-zero on network/auth failure (aborts via set -euo
           # pipefail, never swallowed) and prints empty output when the branch
@@ -70,7 +70,7 @@ jobs:
           existing="$(gh pr list --head automation/update-pins --json number --jq '.[0].number // empty')"
           if [ -z "$existing" ]; then
             gh pr create \
-              --title "chore(pins): update stable Neovim and plugin pins" \
+              --title "chore(pins): update stable plugin pins" \
               --body "Weekly stable pin update. Review digests and plugin revisions before merging. Never auto-merge." \
               --base main \
               --head automation/update-pins
